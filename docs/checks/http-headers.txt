@@ -1,0 +1,5 @@
+GET /industries
+status: 200
+cache-control: s-maxage=86400, stale-while-revalidate=31449600
+content-type: text/html; charset=utf-8
+x-powered-by: (absent)

@@ -1,0 +1,113 @@
+{
+  "orgId": "6d1f3a54-9c27-4b8e-a1d5-3f7c2e9b4a18",
+  "siteId": "b47e0c93-2a15-4d6f-8e39-5c1b7a0d4f62",
+  "snapshotDate": "2026-11-30",
+  "caliberNote": "统计口径：统计范围为已签约且在有效期内的会员企业，按企业主营方向归入唯一产业方向，同一企业不重复计数；占比 = 该方向会员企业数 ÷ 会员企业总数，四舍五入保留两位小数，各方向合计可能因舍入与 100% 相差 ±0.01。数据由会员数据中台 T+1 汇总，每日 02:00 刷新一次。",
+  "totalMembers": 100,
+  "industries": [
+    {
+      "id": "ind-01",
+      "name": "智能制造与装备",
+      "memberCount": 24,
+      "sharePct": 24,
+      "colorToken": "industry-1"
+    },
+    {
+      "id": "ind-02",
+      "name": "数字内容与文创",
+      "memberCount": 19,
+      "sharePct": 19,
+      "colorToken": "industry-2"
+    },
+    {
+      "id": "ind-03",
+      "name": "绿色能源与环保",
+      "memberCount": 17,
+      "sharePct": 17,
+      "colorToken": "industry-3"
+    },
+    {
+      "id": "ind-04",
+      "name": "现代商贸与物流",
+      "memberCount": 16,
+      "sharePct": 16,
+      "colorToken": "industry-4"
+    },
+    {
+      "id": "ind-05",
+      "name": "生物医药与健康",
+      "memberCount": 14,
+      "sharePct": 14,
+      "colorToken": "industry-5"
+    },
+    {
+      "id": "ind-06",
+      "name": "金融与专业服务",
+      "memberCount": 10,
+      "sharePct": 10,
+      "colorToken": "industry-6"
+    }
+  ],
+  "trend": [
+    {
+      "month": "2025-12",
+      "newMembers": 3,
+      "totalMembers": 74
+    },
+    {
+      "month": "2026-01",
+      "newMembers": 2,
+      "totalMembers": 76
+    },
+    {
+      "month": "2026-02",
+      "newMembers": 3,
+      "totalMembers": 79
+    },
+    {
+      "month": "2026-03",
+      "newMembers": 2,
+      "totalMembers": 81
+    },
+    {
+      "month": "2026-04",
+      "newMembers": 3,
+      "totalMembers": 84
+    },
+    {
+      "month": "2026-05",
+      "newMembers": 2,
+      "totalMembers": 86
+    },
+    {
+      "month": "2026-06",
+      "newMembers": 3,
+      "totalMembers": 89
+    },
+    {
+      "month": "2026-07",
+      "newMembers": 2,
+      "totalMembers": 91
+    },
+    {
+      "month": "2026-08",
+      "newMembers": 3,
+      "totalMembers": 94
+    },
+    {
+      "month": "2026-09",
+      "newMembers": 2,
+      "totalMembers": 96
+    },
+    {
+      "month": "2026-10",
+      "newMembers": 2,
+      "totalMembers": 98
+    },
+    {
+      "month": "2026-11",
+      "newMembers": 2,
+      "totalMembers": 100
+    }
+  ]
+}

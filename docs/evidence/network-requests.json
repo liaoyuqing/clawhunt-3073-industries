@@ -1,0 +1,61 @@
+{
+  "page": "/industries",
+  "capturedAt": "2026-12-03T06:18:58.616Z",
+  "totalRequests": 10,
+  "hosts": [
+    "127.0.0.1:4310"
+  ],
+  "externalRequests": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4310/industries",
+      "type": "document",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/css/5bc84070c59fe04a.css",
+      "type": "stylesheet",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/css/fd582d9662aeb925.css",
+      "type": "stylesheet",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/webpack-8562bc0196a37c51.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/255-73938ce8a8eac1ad.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/main-app-691ccba23950908b.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/807-09ea17cfd1139558.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/463-f6ab841f9d5ab68c.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    },
+    {
+      "url": "http://127.0.0.1:4310/_next/static/chunks/app/industries/page-e904faf600e53573.js",
+      "type": "script",
+      "host": "127.0.0.1:4310"
+    }
+  ]
+}
