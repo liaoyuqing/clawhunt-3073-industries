@@ -15,12 +15,12 @@
 
 ```bash
 npm install
-npm run dev          # http://127.0.0.1:3073
+npm run dev          # 开发服务器，端口 3073
 npm run typecheck    # tsc --noEmit
 npm run test         # vitest run
 npm run build        # 生产构建，构建日志里 /industries 会标为 ISR（1h）
-npm run start        # http://127.0.0.1:3073
-npm run shots        # 构建并启动后，用 Playwright 生成 docs/evidence 下的截图
+npm run start        # 生产服务器，端口 3073
+npm run shots        # 先构建，再由脚本自起服务，用 Playwright 生成 docs/evidence 下的截图
 ```
 
 ## 路由

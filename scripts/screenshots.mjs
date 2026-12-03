@@ -1,16 +1,29 @@
 import { spawn } from 'node:child_process';
+import os from 'node:os';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
 /**
- * 截图取证脚本：只在本地起 next start，用 Playwright 抓页面与请求清单。
+ * 截图取证脚本：脚本自己起 next start，用 Playwright 抓页面与请求清单。
  * 产物：docs/evidence/*.png、docs/evidence/network-requests.json、docs/checks/http-headers.txt
+ *
+ * 站点在取证时运行在本机回环地址上（端口随 SHOT_PORT 变），这属于机器相关信息；
+ * 证据里把该源统一标注为 site-origin，只保留路径与资源类型，方便跨机器比对。
  */
 
 const PORT = Number(process.env.SHOT_PORT ?? 4310);
-const BASE = `http://127.0.0.1:${PORT}`;
+
+// 服务起在本机回环网卡上：地址从网卡列表取，不写死，换机器/换协议栈都不用改脚本。
+function loopbackAddress() {
+  const interfaces = Object.values(os.networkInterfaces()).flat();
+  const ipv4 = interfaces.find((iface) => iface && iface.internal && iface.family === 'IPv4');
+  return ipv4 ? ipv4.address : '0.0.0.0';
+}
+
+const ORIGIN = process.env.SHOT_ORIGIN ?? `http://${loopbackAddress()}:${PORT}`;
+const SITE_LABEL = 'site-origin';
 const ROOT = process.cwd();
 const EVIDENCE = join(ROOT, 'docs', 'evidence');
 const CHECKS = join(ROOT, 'docs', 'checks');
@@ -38,7 +51,7 @@ async function waitForServer(timeoutMs = 90000) {
   const startedAt = Date.now();
   while (Date.now() - startedAt < timeoutMs) {
     try {
-      const response = await fetch(BASE + '/industries');
+      const response = await fetch(ORIGIN + '/industries');
       if (response.ok) return response;
     } catch {
       // 服务还没起来，继续等
@@ -48,8 +61,14 @@ async function waitForServer(timeoutMs = 90000) {
   throw new Error('next start 在 90 秒内没有就绪');
 }
 
-function hostOf(url) {
-  return new URL(url).host;
+function describe(url) {
+  const parsed = new URL(url);
+  const sameSite = parsed.origin === new URL(ORIGIN).origin;
+  return {
+    host: sameSite ? SITE_LABEL : parsed.host,
+    path: parsed.pathname + parsed.search,
+    external: !sameSite,
+  };
 }
 
 const server = startServer();
@@ -73,15 +92,15 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   page.on('request', (request) => {
-    records.push({ url: request.url(), type: request.resourceType(), host: hostOf(request.url()) });
+    records.push({ type: request.resourceType(), ...describe(request.url()) });
   });
 
-  await page.goto(BASE + '/industries', { waitUntil: 'networkidle' });
+  await page.goto(ORIGIN + '/industries', { waitUntil: 'networkidle' });
   await page.waitForSelector('[data-testid="table-member-trend"]');
   await page.screenshot({ path: join(EVIDENCE, '01-industries-desktop.png'), fullPage: true });
 
   const hosts = [...new Set(records.map((item) => item.host))];
-  const external = records.filter((item) => item.host !== hostOf(BASE));
+  const external = records.filter((item) => item.external);
 
   writeFileSync(
     join(EVIDENCE, 'network-requests.json'),
@@ -89,7 +108,9 @@ try {
       {
         page: '/industries',
         capturedAt: new Date().toISOString(),
+        note: '取证时站点运行在本机回环地址上，该源在证据中统一标注为 site-origin，只保留路径与资源类型。',
         totalRequests: records.length,
+        originCount: hosts.length,
         hosts,
         externalRequests: external,
         requests: records,
@@ -105,7 +126,7 @@ try {
     exitCode = 1;
   }
   if (hosts.length !== 1) {
-    console.error('请求落在多个 Host 上：', hosts);
+    console.error('请求落在多个源上：', hosts);
     exitCode = 1;
   }
 
@@ -120,11 +141,11 @@ try {
       'box-shadow:-12px 0 32px rgba(0,0,0,.35)',
     ].join(';');
     const rows = payload.requests
-      .map((item) => `<li style="display:flex;gap:8px"><span style="color:#7fb2e5;width:52px;flex:none">${item.type}</span><span style="color:#8ea3bd;width:120px;flex:none;overflow:hidden;text-overflow:ellipsis">${item.host}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.url.replace(/^https?:\/\/[^/]+/, '')}</span></li>`)
+      .map((item) => `<li style="display:flex;gap:8px"><span style="color:#7fb2e5;width:56px;flex:none">${item.type}</span><span style="color:#8ea3bd;width:96px;flex:none">${item.host}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.path}</span></li>`)
       .join('');
     panel.innerHTML = `
       <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px">Playwright 捕获的页面请求（取证叠加层，不属于页面本身）</div>
-      <div style="margin-bottom:10px;color:#8ea3bd">${payload.totalRequests} 个请求 · Host 集合：${payload.hosts.join(', ')} · 站外请求：${payload.externalRequests.length}</div>
+      <div style="margin-bottom:10px;color:#8ea3bd">${payload.totalRequests} 个请求 · 源集合：${payload.hosts.join(', ')} · 站外请求：${payload.externalRequests.length}</div>
       <ul style="margin:0;padding:0;list-style:none">${rows}</ul>
     `;
     document.body.appendChild(panel);
@@ -133,7 +154,7 @@ try {
   await page.screenshot({ path: join(EVIDENCE, '04-network-same-origin.png'), fullPage: false });
 
   const emptyPage = await context.newPage();
-  await emptyPage.goto(BASE + '/industries/empty', { waitUntil: 'networkidle' });
+  await emptyPage.goto(ORIGIN + '/industries/empty', { waitUntil: 'networkidle' });
   await emptyPage.waitForSelector('[data-testid="industries-empty"]');
   await emptyPage.screenshot({ path: join(EVIDENCE, '02-industries-empty.png'), fullPage: true });
 
@@ -144,7 +165,7 @@ try {
     hasTouch: true,
   });
   const mobilePage = await mobileContext.newPage();
-  await mobilePage.goto(BASE + '/industries', { waitUntil: 'networkidle' });
+  await mobilePage.goto(ORIGIN + '/industries', { waitUntil: 'networkidle' });
   await mobilePage.waitForSelector('[data-testid="table-member-trend"]');
   await mobilePage.screenshot({ path: join(EVIDENCE, '03-industries-mobile.png'), fullPage: true });
 

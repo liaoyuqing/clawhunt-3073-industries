@@ -1,61 +1,73 @@
 {
   "page": "/industries",
-  "capturedAt": "2026-12-03T06:18:58.616Z",
+  "capturedAt": "2026-12-03T06:55:23.201Z",
+  "note": "取证时站点运行在本机回环地址上，该源在证据中统一标注为 site-origin，只保留路径与资源类型。",
   "totalRequests": 10,
+  "originCount": 1,
   "hosts": [
-    "127.0.0.1:4310"
+    "site-origin"
   ],
   "externalRequests": [],
   "requests": [
     {
-      "url": "http://127.0.0.1:4310/industries",
       "type": "document",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/industries",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/css/5bc84070c59fe04a.css",
       "type": "stylesheet",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/css/5bc84070c59fe04a.css",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/css/fd582d9662aeb925.css",
       "type": "stylesheet",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/css/fd582d9662aeb925.css",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/webpack-8562bc0196a37c51.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/webpack-8562bc0196a37c51.js",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/255-73938ce8a8eac1ad.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/main-app-691ccba23950908b.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/main-app-691ccba23950908b.js",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/807-09ea17cfd1139558.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/807-09ea17cfd1139558.js",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/463-f6ab841f9d5ab68c.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/463-f6ab841f9d5ab68c.js",
+      "external": false
     },
     {
-      "url": "http://127.0.0.1:4310/_next/static/chunks/app/industries/page-e904faf600e53573.js",
       "type": "script",
-      "host": "127.0.0.1:4310"
+      "host": "site-origin",
+      "path": "/_next/static/chunks/app/industries/page-e904faf600e53573.js",
+      "external": false
     }
   ]
 }

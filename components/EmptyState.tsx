@@ -1,7 +1,7 @@
 import { Skeleton } from 'tdesign-react';
 
 /**
- * data 为 null 时的占位视图：只保留页面骨架与一句明确的状态说明，
+ * data 为 null 时的空数据视图：只保留页面骨架与一句明确的状态说明，
  * 不做任何数字兜底，避免出现"0 家"这类误导。
  */
 export default function EmptyState() {
